@@ -4,5 +4,6 @@ export class Product{
        public brand:string,
        public description:string,
         public qty:number,
-       public price:number){}
+       public price:number,
+     public maxQty: any = qty){}
 }

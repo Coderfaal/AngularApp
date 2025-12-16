@@ -18,15 +18,14 @@
     (keypress)="displayOrderQty()"[(ngModel)]= "orderedQty"/>
     <br> {{orderedQty}}
 </h3>
-
-
+<input type = "button" value=" ORDER" [disabled]="canOrder"
+ (click)="placeOrder()"/>
+ <br>
+<br>
 <input type="button" value="-" (click)="decreaseOrder()"/>
 <input type="button" value="QUANTITY" />
 <input type="button" value="+" (click)="increaseOrder()"/>
-
-<input type = "button" value=" ORDER" [disabled]="canOrder"
- (click)="placeOrder()"/>
-
+<br>
 
 
 
@@ -50,12 +49,38 @@
 
    <hr size="3" color="pink"/>
 
-        <div *ngFor="let product of products">
-            {{product.productId}}
-             {{product.brand}}
-              {{product.description}}
-               {{product.qty}}
-                {{product.price}}  
+   <table>
+    <tr>
+      <th>ID</th>
+      <th>Brand</th>
+      <th>Description</th>
+      <th>Quantity</th>
+      <th>Price</th>
+      <th>Actions</th>
+    </tr>
+  
+      <tr *ngFor="let product of products">
+           <td>{{product.productId}}</td> 
+             <td>{{product.brand}}</td>
+              <td>{{product.description}}</td>
+              <td>{{product.qty}}</td> 
+               <td>{{product.price}}</td>   
+               <td>
+             <button (click)="addProduct(product)" [disabled]="product.qty === 0">Add</button>
+             &nbsp;
+             <button (click)="removeProduct(product)" >Remove</button>
+               </td>
+</tr>
+</table>
+
+
+<div >
+<input type="text" name="CART" value="productName"
+  (keypress)="productName" [(ngModel)]="products"/>
+</div>
+<div *ngFor="let product of products">
+
+
 </div>
 
 </div>

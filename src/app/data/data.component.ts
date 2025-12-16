@@ -22,7 +22,7 @@ export class DataComponent {
 
 
   products:Product[]=[];
-constructor(){
+  constructor(){
   this.products[0] = new Product('s1021', 'Tata', 'Dish TV', 10, 2500);
     this.products[1] = new Product('K3023', 'Wipro', 'Blubs', 210, 300);
     this.products[2] = new Product('mp3421', 'TVS', 'Belts', 210, 5500);
@@ -37,7 +37,13 @@ constructor(){
 
     console.log(this.products[0].productId)
 
-}
+  }
+  addProduct(product: any): void {
+      if (product.qty > 0) {
+        product.qty--; }}
+
+  removeProduct(product:any): void{
+  if (product.qty < product.maxQty) {product.qty++;} }
 
   displayOrderQty() :void{ console.log(this.orderedQty)}
 
@@ -46,19 +52,5 @@ constructor(){
   decreaseOrder(): void { if (this.orderedQty> 0){this.orderedQty--;}}
 
   increaseOrder(): void { if (this.orderedQty < this.qty){this.orderedQty++;}
-
- 
-
-  
-
-
-
-    
-
-
-
-
-
-  
 }
 }

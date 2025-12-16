@@ -1,10 +1,14 @@
 import { Component } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'AngularApp';
+  title = ' Harry Potter';
+  subject = "Introduction to Defence Against Dark Arts Architecture";
+    begins = new Date();
+    location = "Slytherin Dungens";
 }

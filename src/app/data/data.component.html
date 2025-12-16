@@ -1,0 +1,62 @@
+
+<div class="container" style="background-color: lightblue;">
+<h3>DATA COMPONENTS~</h3>
+<h2>
+    Product Information
+</h2>
+<h3>Product ID  :{{productID}}</h3>
+<h3> Name : {{productName}}</h3>
+<h3>Description :{{productDescription}}</h3>
+<h3>Price :{{price}}</h3>
+<h3>Quantity :{{qty}}</h3>
+<h3>In Stock :{{isAvailable}}</h3>
+<h3>Delivery :<span [style.background-color]="shipping">
+    &nbsp; &nbsp; 
+</span></h3>
+<h3>
+    ENTER QUANTITY <input type ="text" name="pqty" 
+    (keypress)="displayOrderQty()"[(ngModel)]= "orderedQty"/>
+    <br> {{orderedQty}}
+</h3>
+
+
+<input type="button" value="-" (click)="decreaseOrder()"/>
+<input type="button" value="QUANTITY" />
+<input type="button" value="+" (click)="increaseOrder()"/>
+
+<input type = "button" value=" ORDER" [disabled]="canOrder"
+ (click)="placeOrder()"/>
+
+
+
+
+ <hr size="3" color="blue"/>
+ <div *ngIf="isMember; else nonMember">
+<h4> WELCOME  MEMBER ,YOU CAN AVAIL THE DISCOUNT CUPONS</h4>
+
+ </div>
+ 
+<ng-template #nonMember>
+    <h4>BECOME A MEMBER AND AVAIL DISCOUNTS</h4>
+    <h5>
+        <ul>
+            <li>10% DISCOUNT ON ALL  ELECTRIC GADGETS</li>
+             <li>20% DISCOUNT ON ALL HOME SERVICES</li>
+             <li>FREE ANNUAL MAINTAINENCE FOR 3 YEARS</li>
+        </ul>
+       
+    </h5>
+</ng-template>
+
+   <hr size="3" color="pink"/>
+
+        <div *ngFor="let product of products">
+            {{product.productId}}
+             {{product.brand}}
+              {{product.description}}
+               {{product.qty}}
+                {{product.price}}  
+</div>
+
+</div>
+

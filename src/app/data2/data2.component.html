@@ -1,0 +1,21 @@
+<h2>DATA FROM DATA SERVICE </h2>
+
+<div  *ngFor="let product of products">
+<div
+
+     style="background-color : floralwhite">
+            {{product.productId}}  {{product.brand}} {{product.description}}
+            {{product.qty}} {{product.price}} 
+</div>
+         
+                <hr color="black">
+               </div> 
+
+<div>
+    Enter product Id:<input type="text" name="pid" [(ngModel)]="tempproductId"/>
+    <button name="find" (click)="getProduct()" >Search</button>
+</div>
+ <div>
+        {{product.productId}}   {{product.brand}}  {{product.description}}
+        {{product.qty}} {{product.price}}
+ </div>
